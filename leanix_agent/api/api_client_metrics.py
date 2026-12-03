@@ -46,6 +46,7 @@ class Api:
             auth_url,
             auth=("apitoken", self.token),
             data={"grant_type": "client_credentials"},
+            timeout=30,
         )
 
         if response.status_code == 403:

@@ -27,6 +27,7 @@ class Api:
             auth_url,
             auth=("apitoken", self.token),
             data={"grant_type": "client_credentials"},
+            timeout=30,
         )
         if response.status_code == 200:
             token_data = response.json()
@@ -51,7 +52,11 @@ class Api:
         url = urljoin(self.base_url, endpoint)
 
         response = self._session.request(
-            method=method, url=url, params=params, json=data
+            method=method,
+            url=url,
+            params=params,
+            json=data,
+            timeout=30,
         )
         if response.status_code >= 400:
             error_text = f"HTTP {response.status_code}"

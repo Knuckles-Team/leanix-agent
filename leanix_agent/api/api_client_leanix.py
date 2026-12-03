@@ -283,6 +283,7 @@ class LeanixApi:
             auth_url,
             auth=auth,
             data={"grant_type": "client_credentials"},
+            timeout=30,
         )
 
         if response.status_code == 403:
