@@ -60,7 +60,8 @@ class _Ingest:
 class _GraphQL:
     def __init__(self, pages):
         self.pages = list(pages)
-        self.client = SimpleNamespace(schema=build_schema("""
+        self.client = SimpleNamespace(
+            schema=build_schema("""
                 scalar DateTime
                 type Tag { id: ID, name: String }
                 type RelatedFactSheet { id: ID, type: String }
@@ -98,7 +99,8 @@ class _GraphQL:
                     first: Int!, after: String, filter: FilterInput
                   ): FactSheetConnection!
                 }
-                """))
+                """)
+        )
         self.queries = []
 
     def execute_gql(self, query, variables=None):
@@ -225,7 +227,7 @@ def test_prepared_record_hashes_identity_redacts_pii_and_keeps_typed_edges():
     assert entity["externalToolId"] == entity["id"]
     assert entity["sourceProperties"]["customScore"] == 7
     assert "owner" not in entity["sourceProperties"]
-    assert entity["sourceProperties"]["localPath"].startswith("[REDACTED_")
+    assert "localPath" not in entity["sourceProperties"]
     assert entity["_links"][0]["target"].startswith("pref_leanix_object_")
     assert entity["_links"][0]["relationship"] == ("REL_CUSTOM_PLATFORM_TO_APPLICATION")
     assert nodes == 1
@@ -281,9 +283,7 @@ def test_full_sync_advances_cursor_only_on_final_verified_atomic_envelope():
     assert envelopes[0].cursor is None
     assert envelopes[1].cursor == "2026-07-02T00:00:00Z"
     assert all(e.mode is SourceIngestionMode.DELTA for e in envelopes)
-    assert all(
-        "retention" not in e.entities[0].properties for e in envelopes
-    )
+    assert all("retention" not in e.entities[0].properties for e in envelopes)
     binding = ingest.submitted[0][0]
     assert binding.connector == "leanix-mcp"
     assert "fixture" not in binding.stream

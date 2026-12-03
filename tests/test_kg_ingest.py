@@ -13,6 +13,8 @@ from typing import Any
 
 import pytest
 from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract
+from leanix_agent.kg_ingest import CONTRACT
 
 from leanix_agent import kg_ingest
 
@@ -20,6 +22,9 @@ from leanix_agent import kg_ingest
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
@@ -127,7 +132,7 @@ async def test_unknown_factsheet_type_uses_generic_current_class(ingest):
         [{"id": "fs-1", "type": "CustomType"}], ingest=service
     )
     assert _node(transport, "leanix:factsheet:fs-1")["factsheetType"] == "CustomType"
-    assert transport.requests[0].records[0].mapping_reference.endswith("/FactSheet")
+    assert transport.requests[0].records[0].mapping_reference.endswith("#FactSheet")
 
 
 @pytest.mark.asyncio

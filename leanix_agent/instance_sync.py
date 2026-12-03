@@ -28,6 +28,8 @@ from scion_sdk.ingest import (
 from scion_sdk.privacy import PersistencePrivacyGuard
 from scion_sdk.privacy_reference import persistence_reference
 
+from leanix_agent.kg_ingest import CONTRACT
+
 CONNECTOR_ID = connector_name("leanix_agent")
 
 from leanix_agent.metamodel import (
@@ -795,9 +797,9 @@ class _SyncAuthority:
 
 def _binding(source_instance: str) -> IngestBinding:
     """One durable EG checkpoint stream per opaque LeanIX source instance."""
-    return IngestBinding(
-        connector=CONNECTOR_ID,
-        stream=f"factsheets.{source_instance}",
+    return CONTRACT.bind(
+        CONNECTOR_ID,
+        f"factsheets.{source_instance}",
         tool="leanix_sync_instance_to_graph",
     )
 
