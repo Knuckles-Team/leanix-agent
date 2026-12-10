@@ -135,7 +135,7 @@ def register_graphql_tools(mcp: FastMCP) -> None:
                     "error": "LeanIX mutation is blocked by default",
                     "errorType": "MutationApprovalRequired",
                 }
-        except Exception as exc:  # noqa: BLE001 - parse boundary
+        except Exception as exc:  # parse boundary
             return {
                 "error": "GraphQL request validation failed",
                 "errorType": type(exc).__name__,
@@ -148,7 +148,7 @@ def register_graphql_tools(mcp: FastMCP) -> None:
                 variables=parsed_variables or None,
                 operation_name=operation_name,
             )
-        except Exception as exc:  # noqa: BLE001 - bounded MCP error
+        except Exception as exc:  # bounded MCP error
             return {
                 "error": "GraphQL execution failed",
                 "errorType": type(exc).__name__,
@@ -173,7 +173,7 @@ def register_graphql_tools(mcp: FastMCP) -> None:
             await ctx.info("Discovering the configured LeanIX GraphQL schema")
         try:
             return client.schema_snapshot(max_types=max_types, include_sdl=include_sdl)
-        except Exception as exc:  # noqa: BLE001 - bounded MCP error
+        except Exception as exc:  # bounded MCP error
             return {
                 "error": "GraphQL schema discovery failed",
                 "errorType": type(exc).__name__,
@@ -203,7 +203,7 @@ def register_graphql_tools(mcp: FastMCP) -> None:
                 files_json,
                 allow_mutation=allow_mutation,
             )
-        except Exception as exc:  # noqa: BLE001 - parse boundary
+        except Exception as exc:  # parse boundary
             return {
                 "error": "GraphQL multipart validation failed",
                 "errorType": type(exc).__name__,
@@ -215,7 +215,7 @@ def register_graphql_tools(mcp: FastMCP) -> None:
             await ctx.info("Uploading to the configured LeanIX GraphQL endpoint")
         try:
             return client.execute_multipart(operations, normalized_map, files)
-        except Exception as exc:  # noqa: BLE001 - bounded MCP error
+        except Exception as exc:  # bounded MCP error
             return {
                 "error": "GraphQL multipart request failed",
                 "errorType": type(exc).__name__,

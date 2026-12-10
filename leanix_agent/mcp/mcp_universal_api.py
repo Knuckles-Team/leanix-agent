@@ -163,7 +163,7 @@ def register_universal_api_tools(mcp: FastMCP) -> None:
                 files=files,
                 accept=accept,
             )
-        except Exception as exc:  # noqa: BLE001 - bounded MCP error boundary
+        except Exception as exc:  # bounded MCP error boundary
             return {
                 "error": "LeanIX API request failed",
                 "errorType": type(exc).__name__,
