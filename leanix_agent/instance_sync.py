@@ -108,7 +108,7 @@ def _has_required_arguments(field: Any) -> bool:
         from graphql import is_required_argument
 
         return any(is_required_argument(argument) for argument in field.args.values())
-    except ImportError as exc:  # pragma: no cover - dependency floor guards this
+    except ImportError as exc:  # dependency floor guards this
         raise RuntimeError("GraphQL schema support is not installed") from exc
 
 
@@ -487,7 +487,7 @@ class LeanixSourceAdapter:
 
     def factsheets(
         self,
-        type: str,  # noqa: A002 - source adapter protocol
+        type: str,  # source adapter protocol
         *,
         since: str | None = None,
         ids: list[str] | None = None,

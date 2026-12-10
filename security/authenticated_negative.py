@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# ruff: noqa: I001 -- synchronized across repositories with different import policies
 """Bounded negative authorization checks for repository workflow control planes."""
 
 from __future__ import annotations

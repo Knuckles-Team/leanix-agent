@@ -75,7 +75,7 @@ def _browser_auth_delegation_suppressed() -> bool:
 
     try:
         return DelegationSettings.from_settings().enabled
-    except Exception:  # nosec B110
+    except Exception:
         return False
 
 

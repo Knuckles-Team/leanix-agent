@@ -71,7 +71,7 @@ def test_export_ttl_is_valid_turtle_with_generated_marker():
     assert ":relApplicationToITComponent a owl:ObjectProperty" in ttl
 
     # rdflib must parse it (proves it is well-formed OWL/Turtle).
-    rdflib = pytest.importorskip("rdflib")
+    import rdflib
     g = rdflib.Graph()
     g.parse(data=ttl, format="turtle")
     assert len(g) > 0

@@ -51,7 +51,7 @@ def register_instance_graph_tools(mcp: FastMCP) -> None:
             await ctx.info("Compiling the configured LeanIX data model")
         try:
             artifact = compile_instance_ontology(discover_meta_model(client))
-        except Exception as exc:  # noqa: BLE001 - bounded MCP error
+        except Exception as exc:  # bounded MCP error
             return {
                 "error": "LeanIX ontology generation failed",
                 "errorType": type(exc).__name__,
@@ -102,7 +102,7 @@ def register_instance_graph_tools(mcp: FastMCP) -> None:
                 page_size=page_size,
             )
             return report.model_dump()
-        except Exception as exc:  # noqa: BLE001 - bounded MCP error
+        except Exception as exc:  # bounded MCP error
             return {
                 "error": "LeanIX graph synchronization failed",
                 "errorType": type(exc).__name__,
