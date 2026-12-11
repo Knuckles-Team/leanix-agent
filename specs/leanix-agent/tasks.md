@@ -12,3 +12,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [x] T006 [US1] CONN-LEANIX-AGENT-R001.5 Wiring.
 - [x] T007 [US1] CONN-LEANIX-AGENT-R001.6 Hot-path proof.
 - [ ] T008 [US1] CONN-LEANIX-AGENT-R002 Shared GraphQL client.
+- [x] T009 [US1] CONN-LEANIX-AGENT-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
