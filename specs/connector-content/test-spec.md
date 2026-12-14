@@ -8,3 +8,13 @@ Governing spec: [spec.md](spec.md).
 
 ## Rows awaiting bound tests
 - `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R002`: planned proof `tests/test_access_contracts.py::test_competency_contracts_certified`. Expected: Each entity has a contract whose operation is the existing tool and whose recording validates against it.. Refusal: A contract naming a column absent from the ontology properties or a missing recording fails certification..
+
+## Row test entries
+
+- `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R003`: `tests/test_surface_aggregator.py::test_the_served_surface_is_byte_identical` (planned): the served surface reads byte-identical through the declaration module alone and through the aggregator's reachable modules.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R003` | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R003` (a malformed aggregator re-export refuses at the reader, naming the module and the line). | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R003` (the reader follows the aggregator's in-package imports; without the reachable modules it reads nothing rather than a partial surface). | n/a: the audit reads the package offline and holds no shared state. | n/a: the audit reads every reachable module in one run and reports all gaps at once. | n/a: the read is deterministic over the package content. | n/a: the read sets no limit and walks the package only. | n/a: the audit reads the package and holds no credentials. | n/a: the re-export is a module shape inside the package; a rollback restores the single-module declaration file. |
