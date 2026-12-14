@@ -5,6 +5,7 @@ Governing spec: [spec.md](spec.md).
 | Test ID | Requirement | Proving test | Expected observation |
 |---|---|---|---|
 | T-001 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py`, `tests/test_ontology_one_schema.py` | The listings include the packaged skills, ontology and prompts. |
+| T-002 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R004` | `tests/test_link_emission.py::test_an_application_mints_the_service_key_under_both_anchor_contracts` and `tests/test_link_emission.py::test_an_unusable_process_key_refuses_its_edge_and_keeps_the_others` and `tests/test_link_emission.py::test_the_source_declares_the_three_edges_the_contracts_accept` and `tests/test_link_emission.py::test_the_served_resources_declaration_carries_the_edges` | the three declared edges are accepted by their contracts, an application mints the service key under both anchor contracts, only applications carry a service name, and an unusable process key is refused for that edge only. |
 
 ## Rows awaiting bound tests
 - `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R002`: planned proof `tests/test_access_contracts.py::test_competency_contracts_certified`. Expected: Each entity has a contract whose operation is the existing tool and whose recording validates against it.. Refusal: A contract naming a column absent from the ontology properties or a missing recording fails certification..

@@ -9,6 +9,7 @@ are not client-method wrappers.
 from typing import Any
 
 from leanix_agent.auth import get_client
+from leanix_agent.link_keys import with_link_keys
 from leanix_agent.mcp import (
     register_graphql_tools,
     register_instance_graph_tools,
@@ -43,7 +44,9 @@ def _page_records(raw_page: dict[str, Any]) -> list[dict[str, Any]]:
     if not isinstance(records, list):
         records = [records] if records is not None else []
     return [
-        record.model_dump() if hasattr(record, "model_dump") else dict(record)
+        with_link_keys(
+            record.model_dump() if hasattr(record, "model_dump") else dict(record)
+        )
         for record in records
         if record is not None
     ]

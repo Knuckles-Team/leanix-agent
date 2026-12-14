@@ -92,6 +92,13 @@
     rdfs:domain :FactSheet ;
     rdfs:range :FactSheet .
 
+:loadsProcess a owl:ObjectProperty ;
+    rdfs:label "loads process" ;
+    rdfs:comment "A fact sheet that declares a dependency on a process points at the shared process key node." ;
+    rdfs:subPropertyOf core:loadsProcess ;
+    rdfs:domain :FactSheet ;
+    rdfs:range core:LinkKey .
+
 # Surface roll-up: every class reaches a core class.
 :FactSheet rdfs:subClassOf core:ConfigurationItem .
 
