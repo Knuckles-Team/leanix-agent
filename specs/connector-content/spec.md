@@ -82,3 +82,5 @@ The `leanix-mcp` server serves its packaged skills, prompts and ontology to any 
 |---|---|---|---|---|
 | FR-001 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R006; it resolves against pipelines' main when its hosting PR merges).
