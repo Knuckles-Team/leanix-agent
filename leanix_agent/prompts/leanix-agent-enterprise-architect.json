@@ -395,6 +395,7 @@
         "leanix_leanix_transformations_deletetransformationcustomimpacts",
         "leanix_graphql",
         "leanix_graphql_upload",
+        "leanix_request_api",
         "leanix_rest_api"
       ],
       "never": [
