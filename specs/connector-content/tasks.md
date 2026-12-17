@@ -14,3 +14,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T008 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008 LeanIX operator agent.
 - [ ] T009 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009 Workspace Administrator agent: keep tenant access least-privilege and tokens controlled.
 - [ ] T010 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R010 The connector declares what it provides to the core.
+- [ ] T011 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R013 Every hand-written tool states its effect: read, write or destructive.

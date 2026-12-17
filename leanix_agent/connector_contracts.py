@@ -15979,3 +15979,17 @@ ROLES = (
         description="Keep tenant access least-privilege and tokens controlled.",
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "leanix_discover_meta_model": "read",
+    "leanix_generate_instance_ontology": "read",
+    "leanix_graphql": "destructive",
+    "leanix_graphql_schema": "read",
+    "leanix_graphql_upload": "destructive",
+    "leanix_ingest_factsheets": "write",
+    "leanix_rest_api": "destructive",
+    "leanix_source_factsheets": "read",
+    "leanix_sync_instance_to_graph": "write",
+}
