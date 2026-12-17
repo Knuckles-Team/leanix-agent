@@ -37,6 +37,19 @@ Standard backend authentication method using static credentials.
     *   `LEANIX_API_TOKEN` / `LEANIX_TOKEN`: Static API token.
     *   `LEANIX_TECHNICAL_USER` and `LEANIX_TECHNICAL_USER_PASSWORD`: Technical user credentials.
 
+### How the sign-in method is chosen
+
+The client is built once per process, in this order:
+
+1. **Browser OAuth** when `LEANIX_AUTH_METHOD=browser`, or when `LEANIX_BROWSER_LOGIN` is `true`, `1` or `yes`. `LEANIX_AUTH_METHOD` set to `token`, `api_token` or `technical_user`, or `LEANIX_BROWSER_LOGIN` set to `false`, `0` or `no`, turns the browser flow off. The method setting is checked before the flag.
+2. **Automatic browser fallback** when neither setting decides it: browser sign-in is used if no technical user (`LEANIX_TECHNICAL_USER`) and no token (`LEANIX_TOKEN` or `LEANIX_API_TOKEN`) is configured, unless OIDC delegation is active.
+3. **OIDC delegation** (RFC 8693) when delegation is enabled and the exchange yields a client.
+4. **Technical user or API token.** A technical user is used when both `LEANIX_TECHNICAL_USER` and `LEANIX_TECHNICAL_USER_PASSWORD` are set; otherwise the static token is used, `LEANIX_TOKEN` taking precedence over `LEANIX_API_TOKEN`.
+
+`LEANIX_WORKSPACE` is required; the client refuses to start without it. Certificate and hostname verification are mandatory, and the TLS profile named `leanix` (see [Configuration](configuration.md)) is applied to every request.
+
+`TESTING_FALLBACK=true` re-enables the automatic browser fallback under pytest, where it is otherwise suppressed.
+
 ---
 
 ## 🔍 Dynamic Meta-Model Introspection
