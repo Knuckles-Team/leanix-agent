@@ -13,3 +13,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T007 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R007 Knowledge Graph Curator agent: keep the knowledge graph a faithful mirror of the architecture inventory.
 - [ ] T008 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008 LeanIX operator agent.
 - [ ] T009 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009 Workspace Administrator agent: keep tenant access least-privilege and tokens controlled.
+- [ ] T010 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R010 Every hand-written tool states its effect: read, write or destructive.
