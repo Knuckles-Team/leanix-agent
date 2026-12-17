@@ -1,721 +1,100 @@
-# Leanix Agent
-## CLI or API | MCP | Agent
+# LeanIX
 
-![PyPI - Version](https://img.shields.io/pypi/v/leanix-agent)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-![PyPI - Downloads](https://img.shields.io/pypi/dd/leanix-agent)
-![GitHub Repo stars](https://img.shields.io/github/stars/Knuckles-Team/leanix-agent)
-![GitHub forks](https://img.shields.io/github/forks/Knuckles-Team/leanix-agent)
-![GitHub contributors](https://img.shields.io/github/contributors/Knuckles-Team/leanix-agent)
-![PyPI - License](https://img.shields.io/pypi/l/leanix-agent)
-![GitHub](https://img.shields.io/github/license/Knuckles-Team/leanix-agent)
-![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/Knuckles-Team/leanix-agent)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/Knuckles-Team/leanix-agent)
-![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/Knuckles-Team/leanix-agent)
-![GitHub issues](https://img.shields.io/github/issues/Knuckles-Team/leanix-agent)
-![GitHub top language](https://img.shields.io/github/languages/top/Knuckles-Team/leanix-agent)
-![GitHub language count](https://img.shields.io/github/languages/count/Knuckles-Team/leanix-agent)
-![GitHub repo size](https://img.shields.io/github/repo-size/Knuckles-Team/leanix-agent)
-![GitHub repo file count (file type)](https://img.shields.io/github/directory-file-count/Knuckles-Team/leanix-agent)
-![PyPI - Wheel](https://img.shields.io/pypi/wheel/leanix-agent)
-![PyPI - Implementation](https://img.shields.io/pypi/implementation/leanix-agent)
+[Pages](https://knuckles-team.github.io/leanix-agent/) | [Canopy](https://knuckles-team.github.io/architecture/#repo=leanix-agent) | [Organization](https://knuckles-team.github.io/)
 
-> **Documentation** — Installation, deployment, and usage across the API, CLI, MCP,
-> and A2A agent interfaces are maintained in the
-> [official documentation](https://knuckles-team.github.io/leanix-agent/).
+[![PyPI](https://img.shields.io/pypi/v/leanix-agent)](https://pypi.org/project/leanix-agent/) [![License](https://img.shields.io/pypi/l/leanix-agent)](LICENSE) [![CI](https://github.com/Knuckles-Team/leanix-agent/actions/workflows/connector.yml/badge.svg)](https://github.com/Knuckles-Team/leanix-agent/actions/workflows/connector.yml)
 
----
+Read and change a LeanIX enterprise architecture workspace: fact sheets and the data model, integrations, surveys, reports and administration.
 
-## Overview
+## What you can ask
 
-**LeanIX Agent** is a production-grade Agent and Model Context Protocol (MCP)
-provider for SAP LeanIX Enterprise Architecture Management REST and GraphQL APIs.
+- List the applications in LeanIX that have no owner and show their lifecycle phase.
+- Which fact sheets does the Payments application depend on, and what would retiring it affect?
+- Which integrations ran last night and did any of them report warnings?
 
----
-
-## Key Features
-
-- **Consolidated Action-Routed MCP Tools:** Minimizes token overhead and eliminates tool bloat in LLM contexts by grouping methods into optimized, togglable tool modules.
-- **Enterprise-Grade Security:** Complete support for Eunomia policies, OIDC token delegation, and granular execution context tracking.
-- **Integrated Graph Agent:** Built-in Pydantic AI agent supporting the Agent Control Protocol (ACP) and standard Web interfaces (AG-UI).
-- **Optional Telemetry:** OTLP and Logfire instrumentation enable only when their runtime configuration is present.
-- **Live Instance Ontology:** Compiles the configured workspace data model into deterministic OWL, SHACL, and SKOS without checking in tenant schemas.
-- **Governed Graph Sync:** Streams privacy-sanitized FactSheets through atomic ChangeEnvelope commits under the caller's checked graph session.
-
----
-
-## CLI or API
-
-The package exposes workspace-scoped LeanIX REST and GraphQL capabilities through
-its Python API, MCP provider, and optional A2A agent entry point.
-
-Detailed instructions on how to use the underlying API wrappers, extended schema bindings, and developer SDK references are maintained in [docs/index.md](docs/index.md).
-
----
-
-## MCP
-
-This server use dynamic Action-Routed tools to optimize token overhead and maximize IDE compatibility.
-
-The complete surface includes bounded universal REST, GraphQL schema
-fingerprinting and multipart upload, live metamodel compilation, and full,
-delta, or reconcile graph synchronization. Every REST or GraphQL mutation
-requires explicit consent on that individual tool call.
-
-Federating LeanIX's hosted MCP service as a child server is an Arbora
-concern; this package ships no child-runtime policy.
-
-### Available MCP Tools
-Auto-generated — do not edit between the markers below.
-<!-- MCP-TOOLS-TABLE:START -->
-
-#### One typed tool per API operation
-
-Every LeanIX API operation is its own tool, named `leanix_leanix_<service>_<operation>`
-after the service client method it calls. 746 operation tools cover 31 services:
-
-| MCP Tool family | Operations | Service |
-|-----------------|-----------:|---------|
-| `leanix_leanix_ai_inventory_builder_<operation>` | 10 | ai inventory builder |
-| `leanix_leanix_apptio_connector_<operation>` | 10 | apptio connector |
-| `leanix_leanix_automations_<operation>` | 13 | automations |
-| `leanix_leanix_discovery_ai_agents_<operation>` | 8 | discovery ai agents |
-| `leanix_leanix_discovery_linking_v1_<operation>` | 11 | discovery linking v1 |
-| `leanix_leanix_discovery_linking_v2_<operation>` | 19 | discovery linking v2 |
-| `leanix_leanix_discovery_saas_<operation>` | 11 | discovery saas |
-| `leanix_leanix_discovery_sap_<operation>` | 9 | discovery sap |
-| `leanix_leanix_discovery_sap_extension_<operation>` | 20 | discovery sap extension |
-| `leanix_leanix_documents_<operation>` | 17 | documents |
-| `leanix_leanix_impacts_<operation>` | 5 | impacts |
-| `leanix_leanix_integration_api_<operation>` | 24 | integration api |
-| `leanix_leanix_integration_collibra_<operation>` | 29 | integration collibra |
-| `leanix_leanix_integration_servicenow_<operation>` | 33 | integration servicenow |
-| `leanix_leanix_integration_signavio_<operation>` | 20 | integration signavio |
-| `leanix_leanix_inventory_data_quality_<operation>` | 9 | inventory data quality |
-| `leanix_leanix_managed_code_execution_<operation>` | 15 | managed code execution |
-| `leanix_leanix_metrics_<operation>` | 29 | metrics |
-| `leanix_leanix_mtm_<operation>` | 152 | mtm |
-| `leanix_leanix_navigation_<operation>` | 33 | navigation |
-| `leanix_leanix_pathfinder_<operation>` | 68 | pathfinder |
-| `leanix_leanix_poll_<operation>` | 32 | poll |
-| `leanix_leanix_reference_data_<operation>` | 53 | reference data |
-| `leanix_leanix_reference_data_catalog_<operation>` | 8 | reference data catalog |
-| `leanix_leanix_storage_<operation>` | 13 | storage |
-| `leanix_leanix_survey_<operation>` | 29 | survey |
-| `leanix_leanix_synclog_<operation>` | 11 | synclog |
-| `leanix_leanix_technology_discovery_<operation>` | 16 | technology discovery |
-| `leanix_leanix_todo_<operation>` | 11 | todo |
-| `leanix_leanix_transformations_<operation>` | 11 | transformations |
-| `leanix_leanix_webhooks_<operation>` | 17 | webhooks |
-
-#### Workspace-level tools
-
-| MCP Tool | Description |
-|----------|-------------|
-| `leanix_get_factsheets` | Get a list of FactSheets. |
-| `leanix_get_factsheet` | Get a specific FactSheet by ID. |
-| `leanix_request_api` | Call a workspace API without permitting cross-host requests. |
-| `leanix_rest_api` | Invoke a workspace-scoped LeanIX operation with mutation consent. |
-| `leanix_discover_meta_model` | Discover the custom LeanIX meta-model/data-model schema including custom attributes and fields in real-time. |
-| `leanix_graphql` | Execute a bounded GraphQL document with mutation consent. |
-| `leanix_graphql_schema` | Introspect and fingerprint the current workspace schema. |
-| `leanix_graphql_upload` | Execute a bounded GraphQL multipart upload through configured TLS. |
-| `leanix_generate_instance_ontology` | Compile the current live data model to deterministic OWL, SHACL, and SKOS. |
-| `leanix_sync_instance_to_graph` | Load the generated ontology and stream records through ChangeEnvelope. |
-| `leanix_source_factsheets` | Return FactSheets for governed ChangeEnvelope materialization. |
-| `leanix_ingest_factsheets` | Natively ingest LeanIX FactSheets into medulla as typed nodes. |
-
-_758 tools in all. The **`intent` default** surface is the six verb-tools, with the granular set loaded on demand._
-<!-- MCP-TOOLS-TABLE:END -->
-
-Detailed tool schemas, parameter shapes, and validation constraints are documented in
-[Usage](docs/usage.md).
-
-### Dynamic Tool Selection & Visibility
-
-This MCP server supports dynamic toolset selection and visibility filtering at runtime. This allows the operator to restrict the set of exposed tools to prevent blowing up the LLM's context window.
-
-The operator can configure tool filtering via multiple input channels:
-
-- **CLI Arguments:** Pass `--tools` or `--toolsets` (or their disabled counterparts `--disabled-tools` and `--disabled-toolsets`) during startup.
-- **Environment Variables:** Define standard environment variables:
-  - `MCP_ENABLED_TOOLS` / `MCP_DISABLED_TOOLS`
-  - `MCP_ENABLED_TAGS` / `MCP_DISABLED_TAGS`
-- **HTTP SSE Request Headers:** Pass custom headers during transport initialization:
-  - `x-mcp-enabled-tools` / `x-mcp-disabled-tools`
-  - `x-mcp-enabled-tags` / `x-mcp-disabled-tags`
-- **HTTP SSE Request Query Parameters:** Append query parameters directly to the operator's transport connection URL:
-  - `?tools=tool1,tool2`
-  - `?tags=tag1`
-
-When query strings or parameters are supplied, an LLM-free **Knowledge Graph resolution layer** (using `DynamicToolOrchestrator`) matches query intents against known tool tags, names, or descriptions, with safe fallback and automated 24-hour background cache refreshing.
-
----
-
-### MCP Configuration Examples
-
-<!-- MCP-CONFIG-EXAMPLES:START -->
-
-> **Install the connector-focused `[mcp]` extra.** Examples use `leanix-agent[mcp]` to add
-> FastMCP / FastAPI through `scion-sdk`; the required Scion SDK core
-> still carries `medulla`. The `[agent-runtime]` extra additionally
-> enables model orchestration.
-
-#### stdio Transport (local IDEs — Cursor, Claude Desktop, VS Code)
-
-```json
-{
-  "mcpServers": {
-    "leanix-mcp": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "leanix-agent[mcp]",
-        "leanix-mcp"
-      ],
-      "env": {
-        "MCP_TOOL_MODE": "intent",
-        "AUDIENCE": "https://app.leanix.net",
-        "DELEGATED_SCOPES": "api",
-        "GRAPHQLTOOL": "True",
-        "INSTANCE_GRAPHTOOL": "True",
-        "LEANIX_AI_INVENTORY_BUILDERTOOL": "True",
-        "LEANIX_APPTIO_CONNECTORTOOL": "True",
-        "LEANIX_AUTH_METHOD": "technical",
-        "LEANIX_AUTOMATIONSTOOL": "True",
-        "LEANIX_BROWSER_LOGIN": "False",
-        "LEANIX_DISCOVERY_AI_AGENTSTOOL": "True",
-        "LEANIX_DISCOVERY_LINKING_V1TOOL": "True",
-        "LEANIX_DISCOVERY_LINKING_V2TOOL": "True",
-        "LEANIX_DISCOVERY_SAASTOOL": "True",
-        "LEANIX_DISCOVERY_SAPTOOL": "True",
-        "LEANIX_DISCOVERY_SAP_EXTENSIONTOOL": "True",
-        "LEANIX_DOCUMENTSTOOL": "True",
-        "LEANIX_IMPACTSTOOL": "True",
-        "LEANIX_INTEGRATION_APITOOL": "True",
-        "LEANIX_INTEGRATION_COLLIBRATOOL": "True",
-        "LEANIX_INTEGRATION_SERVICENOWTOOL": "True",
-        "LEANIX_INTEGRATION_SIGNAVIOTOOL": "True",
-        "LEANIX_INVENTORY_DATA_QUALITYTOOL": "True",
-        "LEANIX_KG_INGESTTOOL": "True",
-        "LEANIX_MANAGED_CODE_EXECUTIONTOOL": "True",
-        "LEANIX_METRICSTOOL": "True",
-        "LEANIX_MTMTOOL": "True",
-        "LEANIX_NAVIGATIONTOOL": "True",
-        "LEANIX_OAUTH_CLIENT_ID": "leanix-mcp",
-        "LEANIX_OAUTH_REDIRECT_PORT": "56122",
-        "LEANIX_OAUTH_SCOPE": "openid offline_access",
-        "LEANIX_PATHFINDERTOOL": "True",
-        "LEANIX_POLLTOOL": "True",
-        "LEANIX_REFERENCE_DATATOOL": "True",
-        "LEANIX_REFERENCE_DATA_CATALOGTOOL": "True",
-        "LEANIX_STORAGETOOL": "True",
-        "LEANIX_SURVEYTOOL": "True",
-        "LEANIX_SYNCLOGTOOL": "True",
-        "LEANIX_TECHNOLOGY_DISCOVERYTOOL": "True",
-        "LEANIX_TODOTOOL": "True",
-        "LEANIX_TRANSFORMATIONSTOOL": "True",
-        "LEANIX_WEBHOOKSTOOL": "True",
-        "LEANIX_WORKSPACE": "https://app.leanix.net",
-        "TESTING_FALLBACK": "False",
-        "UNIVERSAL_APITOOL": "True"
-      }
-    }
-  }
-}
-```
-
-Runtime references require an alias-aware launcher such as Arbora. Other
-launchers must omit those entries and inject the resolved values through their
-own runtime secret boundary.
-
-#### Streamable-HTTP Transport (networked / production)
-
-```json
-{
-  "mcpServers": {
-    "leanix-mcp": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "leanix-agent[mcp]",
-        "leanix-mcp",
-        "--transport",
-        "streamable-http",
-        "--port",
-        "8000"
-      ],
-      "env": {
-        "TRANSPORT": "streamable-http",
-        "HOST": "127.0.0.1",
-        "PORT": "8000",
-        "MCP_TOOL_MODE": "intent",
-        "AUDIENCE": "https://app.leanix.net",
-        "DELEGATED_SCOPES": "api",
-        "GRAPHQLTOOL": "True",
-        "INSTANCE_GRAPHTOOL": "True",
-        "LEANIX_AI_INVENTORY_BUILDERTOOL": "True",
-        "LEANIX_APPTIO_CONNECTORTOOL": "True",
-        "LEANIX_AUTH_METHOD": "technical",
-        "LEANIX_AUTOMATIONSTOOL": "True",
-        "LEANIX_BROWSER_LOGIN": "False",
-        "LEANIX_DISCOVERY_AI_AGENTSTOOL": "True",
-        "LEANIX_DISCOVERY_LINKING_V1TOOL": "True",
-        "LEANIX_DISCOVERY_LINKING_V2TOOL": "True",
-        "LEANIX_DISCOVERY_SAASTOOL": "True",
-        "LEANIX_DISCOVERY_SAPTOOL": "True",
-        "LEANIX_DISCOVERY_SAP_EXTENSIONTOOL": "True",
-        "LEANIX_DOCUMENTSTOOL": "True",
-        "LEANIX_IMPACTSTOOL": "True",
-        "LEANIX_INTEGRATION_APITOOL": "True",
-        "LEANIX_INTEGRATION_COLLIBRATOOL": "True",
-        "LEANIX_INTEGRATION_SERVICENOWTOOL": "True",
-        "LEANIX_INTEGRATION_SIGNAVIOTOOL": "True",
-        "LEANIX_INVENTORY_DATA_QUALITYTOOL": "True",
-        "LEANIX_KG_INGESTTOOL": "True",
-        "LEANIX_MANAGED_CODE_EXECUTIONTOOL": "True",
-        "LEANIX_METRICSTOOL": "True",
-        "LEANIX_MTMTOOL": "True",
-        "LEANIX_NAVIGATIONTOOL": "True",
-        "LEANIX_OAUTH_CLIENT_ID": "leanix-mcp",
-        "LEANIX_OAUTH_REDIRECT_PORT": "56122",
-        "LEANIX_OAUTH_SCOPE": "openid offline_access",
-        "LEANIX_PATHFINDERTOOL": "True",
-        "LEANIX_POLLTOOL": "True",
-        "LEANIX_REFERENCE_DATATOOL": "True",
-        "LEANIX_REFERENCE_DATA_CATALOGTOOL": "True",
-        "LEANIX_STORAGETOOL": "True",
-        "LEANIX_SURVEYTOOL": "True",
-        "LEANIX_SYNCLOGTOOL": "True",
-        "LEANIX_TECHNOLOGY_DISCOVERYTOOL": "True",
-        "LEANIX_TODOTOOL": "True",
-        "LEANIX_TRANSFORMATIONSTOOL": "True",
-        "LEANIX_WEBHOOKSTOOL": "True",
-        "LEANIX_WORKSPACE": "https://app.leanix.net",
-        "TESTING_FALLBACK": "False",
-        "UNIVERSAL_APITOOL": "True"
-      }
-    }
-  }
-}
-```
-
-Alternatively, connect to a pre-deployed Streamable-HTTP instance by `url`:
-
-```json
-{
-  "mcpServers": {
-    "leanix-mcp": {
-      "url": "http://localhost:8000/leanix-mcp/mcp"
-    }
-  }
-}
-```
-
-Run a reviewed container image as a least-privilege stdio child (no
-listener or published port):
+## Use it through Arbora
 
 ```bash
-docker run -i --rm \
-  --read-only \
-  --cap-drop=ALL \
-  --security-opt=no-new-privileges \
-  --pids-limit=256 \
-  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
-  -e TRANSPORT=stdio \
-  -e MCP_TOOL_MODE=intent \
-  -e AUDIENCE=https://app.leanix.net \
-  -e DELEGATED_SCOPES=api \
-  -e GRAPHQLTOOL=True \
-  -e INSTANCE_GRAPHTOOL=True \
-  -e LEANIX_AI_INVENTORY_BUILDERTOOL=True \
-  -e LEANIX_APPTIO_CONNECTORTOOL=True \
-  -e LEANIX_AUTH_METHOD=technical \
-  -e LEANIX_AUTOMATIONSTOOL=True \
-  -e LEANIX_BROWSER_LOGIN=False \
-  -e LEANIX_DISCOVERY_AI_AGENTSTOOL=True \
-  -e LEANIX_DISCOVERY_LINKING_V1TOOL=True \
-  -e LEANIX_DISCOVERY_LINKING_V2TOOL=True \
-  -e LEANIX_DISCOVERY_SAASTOOL=True \
-  -e LEANIX_DISCOVERY_SAPTOOL=True \
-  -e LEANIX_DISCOVERY_SAP_EXTENSIONTOOL=True \
-  -e LEANIX_DOCUMENTSTOOL=True \
-  -e LEANIX_IMPACTSTOOL=True \
-  -e LEANIX_INTEGRATION_APITOOL=True \
-  -e LEANIX_INTEGRATION_COLLIBRATOOL=True \
-  -e LEANIX_INTEGRATION_SERVICENOWTOOL=True \
-  -e LEANIX_INTEGRATION_SIGNAVIOTOOL=True \
-  -e LEANIX_INVENTORY_DATA_QUALITYTOOL=True \
-  -e LEANIX_KG_INGESTTOOL=True \
-  -e LEANIX_MANAGED_CODE_EXECUTIONTOOL=True \
-  -e LEANIX_METRICSTOOL=True \
-  -e LEANIX_MTMTOOL=True \
-  -e LEANIX_NAVIGATIONTOOL=True \
-  -e LEANIX_OAUTH_CLIENT_ID=leanix-mcp \
-  -e LEANIX_OAUTH_REDIRECT_PORT=56122 \
-  -e LEANIX_OAUTH_SCOPE="openid offline_access" \
-  -e LEANIX_PATHFINDERTOOL=True \
-  -e LEANIX_POLLTOOL=True \
-  -e LEANIX_REFERENCE_DATATOOL=True \
-  -e LEANIX_REFERENCE_DATA_CATALOGTOOL=True \
-  -e LEANIX_STORAGETOOL=True \
-  -e LEANIX_SURVEYTOOL=True \
-  -e LEANIX_SYNCLOGTOOL=True \
-  -e LEANIX_TECHNOLOGY_DISCOVERYTOOL=True \
-  -e LEANIX_TODOTOOL=True \
-  -e LEANIX_TRANSFORMATIONSTOOL=True \
-  -e LEANIX_WEBHOOKSTOOL=True \
-  -e LEANIX_WORKSPACE=https://app.leanix.net \
-  -e TESTING_FALLBACK=False \
-  -e UNIVERSAL_APITOOL=True \
-  registry.example.invalid/leanix-agent@sha256:<digest> leanix-mcp
+arbora plugin install --harness <harness>
 ```
 
-For containerized network HTTP, supply an authenticated TLS ingress (or
-direct server TLS), exact `MCP_ALLOWED_HOSTS`, and an exact trusted-proxy
-CIDR policy through the operator-owned deployment profile. The generator
-does not emit an unauthenticated non-loopback listener.
+`<harness>` is one of `claude-code`, `opencode`, `codex`, `grok`. Then ask your harness to find the tools: `find(intent="LeanIX tools")`. Arbora serves this connector as the fleet server `leanix-agent`.
 
-_Auto-generated from the code-read env surface (`MCP_TOOL_MODE` + package vars) — do not edit._
-<!-- MCP-CONFIG-EXAMPLES:END -->
+If `find` does not list the tools, the connector is not enabled in your Arbora yet. Ask the operator of your Arbora to enable `leanix-agent`, or start it yourself as below.
 
-<!-- BEGIN GENERATED: additional-deployment-options -->
-### Additional Deployment Options
-
-`leanix-agent` can run as a local stdio process or container, or behind a remote
-network boundary. The
-[Deployment guide](https://knuckles-team.github.io/leanix-agent/deployment/) carries
-the detailed transport contract.
-
-- **Local container** — launch a reviewed immutable image as a least-privilege
-  stdio child with no listener or published port.
-- **Remote URL** — connect through an operator-supplied authenticated HTTPS
-  ingress. Keep its URL, outbound identity references, trust profile, and exact
-  `MCP_ALLOWED_HOSTS` in `AgentConfig`.
-<!-- END GENERATED: additional-deployment-options -->
-
----
-
-## Agent
-
-This repository features a fully integrated Pydantic AI Graph Agent. It communicates over the **Agent Control Protocol (ACP)** and interacts smoothly with the **Agent Web UI (AG-UI)** and Terminal interface.
-
-### Running the Agent CLI
-To start the interactive command-line agent:
+Without Arbora, install the package and start the server yourself:
 
 ```bash
-# Set credentials
-export LEANIX_WORKSPACE="your_value"
-export LEANIX_API_TOKEN="your_value"
-export TLS_PROFILE_REF="secret://transport/leanix"
-export DEBUG="your_value"
-export PYTHONUNBUFFERED="your_value"
-export LEANIX_TOKEN="your_value"
-
-# Run the agent server
-leanix-agent --provider openai --model-id gpt-4o
+pip install leanix-agent
+LEANIX_WORKSPACE=https://example.leanix.net leanix-agent --transport stdio
 ```
 
-### Docker Compose Orchestration
-The checked-in `docker/agent.compose.yml` starts the MCP and agent services with
-fixed non-root identities, read-only root filesystems, dropped capabilities,
-bounded resources, loopback-only published ports, and `no-new-privileges`. It
-deliberately has no mutable image or model defaults. Supply immutable image
-digests and the operator-selected model through the environment:
+## Example
+
+Returns a page of fact sheets from the workspace; nothing is changed.
+
+```python
+act(
+    op="fleet.call",
+    params={
+        "server": "leanix-agent",
+        "tool": "leanix_get_factsheets",
+        "arguments": {},
+    },
+)
+```
+
+## Tools by purpose
+
+758 tools; 390 only read and change nothing. The last column names every tool that changes or removes data.
+
+| Purpose | What you can do | Tools that change or remove data |
+|---|---|---|
+| Fact sheets and data model | Read and edit fact sheets, relations, views, exports and the data model through the core workspace interface. | `leanix_leanix_pathfinder_archive_fact_sheet`, `leanix_leanix_pathfinder_change_bookmark_owner`, `leanix_leanix_pathfinder_create_access_control_entity`, `leanix_leanix_pathfinder_create_bookmark`, `leanix_leanix_pathfinder_create_bookmark_shares`, `leanix_leanix_pathfinder_create_fact_sheet`, `leanix_leanix_pathfinder_create_fact_sheet_relation`, `leanix_leanix_pathfinder_create_full_export`, `leanix_leanix_pathfinder_delete_access_control_entity`, `leanix_leanix_pathfinder_delete_asset`, `leanix_leanix_pathfinder_delete_bookmark`, `leanix_leanix_pathfinder_delete_bookmark_shares`, `leanix_leanix_pathfinder_delete_fact_sheet_relation`, `leanix_leanix_pathfinder_post_action_batches`, `leanix_leanix_pathfinder_post_meta_model_actions`, `leanix_leanix_pathfinder_process_graph_ql`, `leanix_leanix_pathfinder_process_graph_ql_multipart`, `leanix_leanix_pathfinder_update_access_control_entity`, `leanix_leanix_pathfinder_update_authorization`, `leanix_leanix_pathfinder_update_bookmark`, `leanix_leanix_pathfinder_update_data_model`, `leanix_leanix_pathfinder_update_fact_sheet`, `leanix_leanix_pathfinder_update_fact_sheet_relation`, `leanix_leanix_pathfinder_update_fact_sheet_resource_model`, `leanix_leanix_pathfinder_update_feature`, `leanix_leanix_pathfinder_update_language`, `leanix_leanix_pathfinder_update_models_with_customization`, `leanix_leanix_pathfinder_update_reporting_model`, `leanix_leanix_pathfinder_update_settings`, `leanix_leanix_pathfinder_update_view_model`, `leanix_leanix_pathfinder_upsert_asset` |
+| GraphQL and raw requests | Run a GraphQL query or upload, read the GraphQL schema, or send any request to a LeanIX service. | `leanix_graphql`, `leanix_graphql_upload`, `leanix_request_api`, `leanix_rest_api` |
+| Knowledge graph | Load fact sheets and the workspace data model into the knowledge graph as typed nodes. | `leanix_ingest_factsheets`, `leanix_sync_instance_to_graph` |
+| Workspaces, users and tokens | Administer workspaces, users, technical users and API tokens. | `leanix_leanix_mtm_accessfeature`, `leanix_leanix_mtm_activate`, `leanix_leanix_mtm_add_data_breach_contact`, `leanix_leanix_mtm_authenticate`, `leanix_leanix_mtm_checkip`, `leanix_leanix_mtm_create`, `leanix_leanix_mtm_create_account`, `leanix_leanix_mtm_create_contract`, `leanix_leanix_mtm_create_custom_feature`, `leanix_leanix_mtm_create_event`, `leanix_leanix_mtm_create_identity_provider`, `leanix_leanix_mtm_create_instance`, `leanix_leanix_mtm_create_or_update_user_segment`, `leanix_leanix_mtm_create_technical_user`, `leanix_leanix_mtm_create_workspace`, `leanix_leanix_mtm_createapitoken`, `leanix_leanix_mtm_createpermission`, `leanix_leanix_mtm_createsetting`, `leanix_leanix_mtm_createuser`, `leanix_leanix_mtm_createuserpassword`, `leanix_leanix_mtm_createworkspacelabel`, `leanix_leanix_mtm_createworkspacemaintenance`, `leanix_leanix_mtm_delete_account`, `leanix_leanix_mtm_delete_contract`, `leanix_leanix_mtm_delete_custom_feature`, `leanix_leanix_mtm_delete_data_breach_contact`, `leanix_leanix_mtm_delete_identity_provider`, `leanix_leanix_mtm_delete_instance`, `leanix_leanix_mtm_delete_technical_user`, `leanix_leanix_mtm_delete_workspace`, `leanix_leanix_mtm_deleteapitoken`, `leanix_leanix_mtm_deletedomain`, `leanix_leanix_mtm_deletesetting`, `leanix_leanix_mtm_deleteworkspacelabel`, `leanix_leanix_mtm_deleteworkspacemaintenance`, `leanix_leanix_mtm_getinstancesbyworkspace`, `leanix_leanix_mtm_getuserpiichanges`, `leanix_leanix_mtm_invalidate`, `leanix_leanix_mtm_invite`, `leanix_leanix_mtm_login`, `leanix_leanix_mtm_loginpractitioner`, `leanix_leanix_mtm_logout`, `leanix_leanix_mtm_permissions_search`, `leanix_leanix_mtm_process_graph_ql`, `leanix_leanix_mtm_replace_technical_user_api_token`, `leanix_leanix_mtm_reset_password`, `leanix_leanix_mtm_review`, `leanix_leanix_mtm_set_password`, `leanix_leanix_mtm_setpassword_1`, `leanix_leanix_mtm_setworkspacenotificationstatus`, `leanix_leanix_mtm_switchdefaultinstance`, `leanix_leanix_mtm_switchpermissionrole`, `leanix_leanix_mtm_token`, `leanix_leanix_mtm_update_account`, `leanix_leanix_mtm_update_contract`, `leanix_leanix_mtm_update_custom_feature`, `leanix_leanix_mtm_update_event`, `leanix_leanix_mtm_update_identity_provider`, `leanix_leanix_mtm_update_instance`, `leanix_leanix_mtm_update_technical_user`, `leanix_leanix_mtm_update_workspace`, `leanix_leanix_mtm_updateapitoken`, `leanix_leanix_mtm_updatesetting`, `leanix_leanix_mtm_updateuser`, `leanix_leanix_mtm_upsertdomain` |
+| Integrations | Configure and run data synchronisations with outside systems and read their runs and results. | `leanix_leanix_integration_api_createsynchronizationfastrun`, `leanix_leanix_integration_api_createsynchronizationfastrunwithconfig`, `leanix_leanix_integration_api_createsynchronizationrun`, `leanix_leanix_integration_api_createsynchronizationrunwithconfig`, `leanix_leanix_integration_api_createsynchronizationrunwithexecutiongroup`, `leanix_leanix_integration_api_createsynchronizationrunwithexecutiongroupandurlinput`, `leanix_leanix_integration_api_createsynchronizationrunwithurlinput`, `leanix_leanix_integration_api_deleteprocessorconfiguration`, `leanix_leanix_integration_api_startsynchronizationrun`, `leanix_leanix_integration_api_stopsynchronizationrun`, `leanix_leanix_integration_api_upsertprocessorconfiguration`, `leanix_leanix_integration_collibra_createcollibracredentials`, `leanix_leanix_integration_collibra_createconfiguration`, `leanix_leanix_integration_collibra_createsynchronizationrun`, `leanix_leanix_integration_collibra_deleteconfiguration`, `leanix_leanix_integration_collibra_updatecollibracredentials`, `leanix_leanix_integration_collibra_updateconfiguration`, `leanix_leanix_integration_servicenow_abortallpendingandrunningsynchronizations`, `leanix_leanix_integration_servicenow_abortsynchronization`, `leanix_leanix_integration_servicenow_changes`, `leanix_leanix_integration_servicenow_createconfiguration`, `leanix_leanix_integration_servicenow_deleteconfiguration`, `leanix_leanix_integration_servicenow_hooks`, `leanix_leanix_integration_servicenow_synchronize`, `leanix_leanix_integration_servicenow_updateconfiguration`, `leanix_leanix_integration_servicenow_validateconfiguration`, `leanix_leanix_integration_signavio_analyzelatestsynchronizationrun`, `leanix_leanix_integration_signavio_analyzesynchronizationrun`, `leanix_leanix_integration_signavio_cancelsynchronization`, `leanix_leanix_integration_signavio_createconfiguration`, `leanix_leanix_integration_signavio_deleteconfiguration`, `leanix_leanix_integration_signavio_synchronizeconfiguration`, `leanix_leanix_integration_signavio_unassignformation`, `leanix_leanix_integration_signavio_updateconfiguration` |
+| Discovery | Read and manage discovered software and cloud services, and their links to fact sheets. | `leanix_leanix_discovery_ai_agents_post_agents_a2a_cards`, `leanix_leanix_discovery_ai_agents_post_integrations`, `leanix_leanix_discovery_ai_agents_put_integrations_id_capabilities`, `leanix_leanix_discovery_ai_agents_put_integrations_id_credentials`, `leanix_leanix_discovery_ai_agents_put_integrations_id_name`, `leanix_leanix_discovery_ai_agents_put_integrations_id_status`, `leanix_leanix_discovery_linking_v1_bulk_link`, `leanix_leanix_discovery_linking_v1_discovery_items`, `leanix_leanix_discovery_linking_v1_discovery_itemslinking_progress`, `leanix_leanix_discovery_linking_v1_link`, `leanix_leanix_discovery_linking_v1_reject`, `leanix_leanix_discovery_linking_v2_post_origin_discoveryitems_id_preview`, `leanix_leanix_discovery_linking_v2_post_origin_push`, `leanix_leanix_discovery_linking_v2_post_origin_push_id`, `leanix_leanix_discovery_linking_v2_put_origin_discoveryitems_id_link`, `leanix_leanix_discovery_linking_v2_put_origin_discoveryitems_link`, `leanix_leanix_discovery_linking_v2_put_origin_discoveryitems_reject`, `leanix_leanix_discovery_linking_v2_put_origin_settings_autolinking`, `leanix_leanix_discovery_saas_deleteintegrationbyid`, `leanix_leanix_discovery_saas_postintegration`, `leanix_leanix_discovery_saas_putintegrationcapabilitiesbyid`, `leanix_leanix_discovery_saas_putintegrationcredentialsbyid`, `leanix_leanix_discovery_saas_putintegrationnamebyid`, `leanix_leanix_discovery_saas_putintegrationstatusbyid`, `leanix_leanix_discovery_sap_demodatacontroller_createcustomdemodata`, `leanix_leanix_discovery_sap_extension_delete_integrations_id_`, `leanix_leanix_discovery_sap_extension_patch_integrations_id`, `leanix_leanix_discovery_sap_extension_post_cloud_foundry_infer_certificate_domain`, `leanix_leanix_discovery_sap_extension_post_credentials_verify_cms`, `leanix_leanix_discovery_sap_extension_post_integrations`, `leanix_leanix_discovery_sap_extension_post_integrations_credentials_verify`, `leanix_leanix_discovery_sap_extension_post_integrations_id_sync`, `leanix_leanix_discovery_sap_extension_post_kyma_verify_api_url`, `leanix_leanix_discovery_sap_extension_put_integrations_id_credentials_build`, `leanix_leanix_discovery_sap_extension_put_integrations_id_credentials_cloud_foundry`, `leanix_leanix_discovery_sap_extension_put_integrations_id_credentials_cms`, `leanix_leanix_discovery_sap_extension_put_integrations_id_credentials_kyma`, `leanix_leanix_discovery_sap_integrationscontroller_integrationcreate`, `leanix_leanix_discovery_sap_integrationscontroller_integrationdelete`, `leanix_leanix_discovery_sap_integrationscontroller_integrationpatch`, `leanix_leanix_discovery_sap_integrationscontroller_integrationtriggersync` |
+| Reference catalog | Search the LeanIX reference catalog and link your fact sheets to its entries. | `leanix_leanix_reference_data_batchlinks`, `leanix_leanix_reference_data_catalog_delete_links`, `leanix_leanix_reference_data_catalog_post_links`, `leanix_leanix_reference_data_catalog_post_requests`, `leanix_leanix_reference_data_catalog_post_requests_id_comments`, `leanix_leanix_reference_data_clearduplicatelinks`, `leanix_leanix_reference_data_clonelinks`, `leanix_leanix_reference_data_deletelinkbysourcename`, `leanix_leanix_reference_data_fetchbusinesscapabilitymetrics`, `leanix_leanix_reference_data_filteredfactsheetscount`, `leanix_leanix_reference_data_getrequests`, `leanix_leanix_reference_data_getrequestscount`, `leanix_leanix_reference_data_gettbmmigrationstatus`, `leanix_leanix_reference_data_getusedtechnolotrecommendationcontroller`, `leanix_leanix_reference_data_post_jobs`, `leanix_leanix_reference_data_post_managedrestorationrequests`, `leanix_leanix_reference_data_post_managedsnapshotrequests`, `leanix_leanix_reference_data_postbusinesscapability`, `leanix_leanix_reference_data_postrefresh`, `leanix_leanix_reference_data_precomputedrecommendations`, `leanix_leanix_reference_data_putbulklinksbysourcename`, `leanix_leanix_reference_data_putbulksourcehierarchylinkscontroller`, `leanix_leanix_reference_data_putbuscapconfiguration`, `leanix_leanix_reference_data_putconfiguration`, `leanix_leanix_reference_data_putimporttbm`, `leanix_leanix_reference_data_putlinksbysourcename`, `leanix_leanix_reference_data_putprovisioning`, `leanix_leanix_reference_data_putrequests`, `leanix_leanix_reference_data_putsaasconfiguration`, `leanix_leanix_reference_data_putsourcehierarchylinkcontroller`, `leanix_leanix_reference_data_puttechcategoryconfiguration`, `leanix_leanix_reference_data_putusedtechnolotrecommendationcontroller`, `leanix_leanix_reference_data_refreshltlslinks`, `leanix_leanix_reference_data_startmappingexport`, `leanix_leanix_reference_data_tbmmigrationstatusupdate` |
+| Navigation and collections | Organise folders, collections and favourites in the workspace navigation. | `leanix_leanix_navigation_batchputcollectiongroups`, `leanix_leanix_navigation_createcollectiongroup`, `leanix_leanix_navigation_createpresentation`, `leanix_leanix_navigation_createslide`, `leanix_leanix_navigation_deletecollection`, `leanix_leanix_navigation_deletecollectiongroupbyid`, `leanix_leanix_navigation_deletecollectionnavigationitem`, `leanix_leanix_navigation_deletenavigationitemfavorite`, `leanix_leanix_navigation_deletepresentationbyid`, `leanix_leanix_navigation_deletepresentationsharebyid`, `leanix_leanix_navigation_deleteslidebyid`, `leanix_leanix_navigation_executebatchdelete`, `leanix_leanix_navigation_executebatchmove`, `leanix_leanix_navigation_postcollection`, `leanix_leanix_navigation_postcollectionnavigationitem`, `leanix_leanix_navigation_postfoldercontroller`, `leanix_leanix_navigation_postnavigationitemfavorite`, `leanix_leanix_navigation_putcollection`, `leanix_leanix_navigation_putcollectiongroupbyid`, `leanix_leanix_navigation_putcollectionnavigationitem`, `leanix_leanix_navigation_putpresentationbyid`, `leanix_leanix_navigation_putslidebyid`, `leanix_leanix_navigation_sharepresentation`, `leanix_leanix_navigation_updatefoldercontroller` |
+| Surveys | Create surveys, send them to recipients and read the answers. | `leanix_leanix_poll_check_for_new_fact_sheets`, `leanix_leanix_poll_create_poll`, `leanix_leanix_poll_create_poll_reminder`, `leanix_leanix_poll_create_poll_run`, `leanix_leanix_poll_create_poll_template`, `leanix_leanix_poll_delete_by_id`, `leanix_leanix_poll_delete_poll`, `leanix_leanix_poll_delete_poll_run`, `leanix_leanix_poll_replay`, `leanix_leanix_poll_replay_1`, `leanix_leanix_poll_set_status`, `leanix_leanix_poll_update_poll`, `leanix_leanix_poll_update_poll_result`, `leanix_leanix_poll_update_poll_run`, `leanix_leanix_survey_check_for_new_fact_sheets`, `leanix_leanix_survey_create_poll`, `leanix_leanix_survey_create_poll_reminder`, `leanix_leanix_survey_create_poll_run`, `leanix_leanix_survey_delete_poll_by_id`, `leanix_leanix_survey_delete_poll_run`, `leanix_leanix_survey_replay_all_workspaces`, `leanix_leanix_survey_replay_workspace_by_id`, `leanix_leanix_survey_update_poll`, `leanix_leanix_survey_update_poll_result`, `leanix_leanix_survey_update_poll_run`, `leanix_leanix_survey_update_poll_run_status` |
+| Reports and metrics | Manage charts, KPIs and the data points behind them. | `leanix_leanix_metrics_delete_chart_charts__uuid__delete`, `leanix_leanix_metrics_delete_one_kpi_kpis__uuid__delete`, `leanix_leanix_metrics_delete_one_point_schemas__uuid__points__timestamp__delete`, `leanix_leanix_metrics_delete_points_range_schemas__uuid__points_delete`, `leanix_leanix_metrics_delete_schema_schemas__uuid__delete`, `leanix_leanix_metrics_get_aggregation_schemas__uuid__points_aggregation_post`, `leanix_leanix_metrics_kpi_job_jobs_kpi__kpi_uuid__post`, `leanix_leanix_metrics_new_chart_charts_post`, `leanix_leanix_metrics_new_kpi_kpis_post`, `leanix_leanix_metrics_new_point_schemas__uuid__points_post`, `leanix_leanix_metrics_new_schema_schemas_post`, `leanix_leanix_metrics_patch_kpi_kpis_patch`, `leanix_leanix_metrics_put_kpi_kpis_put`, `leanix_leanix_metrics_update_patch_chart_charts__uuid__patch`, `leanix_leanix_metrics_update_put_chart_charts__uuid__put`, `leanix_leanix_metrics_validate_kpis_validate_post`, `leanix_leanix_metrics_ws_job_jobs_post` |
+| Documents and files | Create documents and templates, and store files, logos and avatars. | `leanix_leanix_documents_createdocuments`, `leanix_leanix_documents_createtemplatecomponents`, `leanix_leanix_documents_createtemplates`, `leanix_leanix_documents_deletedocumentbyid`, `leanix_leanix_documents_deletetemplate`, `leanix_leanix_documents_deletetemplatecomponent`, `leanix_leanix_documents_updatecomponents`, `leanix_leanix_documents_updatedocument`, `leanix_leanix_documents_updatedocumentcomponents`, `leanix_leanix_documents_updatetemplate`, `leanix_leanix_storage_addfiletoworkspace`, `leanix_leanix_storage_deleteavatar`, `leanix_leanix_storage_deletefile`, `leanix_leanix_storage_deletefiles`, `leanix_leanix_storage_deletelogo`, `leanix_leanix_storage_setavatar`, `leanix_leanix_storage_setfileowner`, `leanix_leanix_storage_setlogo` |
+| Webhooks | Manage webhook subscriptions and custom events, and read their deliveries. | `leanix_leanix_webhooks_createcustomeventtag`, `leanix_leanix_webhooks_createevent`, `leanix_leanix_webhooks_createeventbatch`, `leanix_leanix_webhooks_createsubscription`, `leanix_leanix_webhooks_deletecustomeventtag`, `leanix_leanix_webhooks_deletesubscription`, `leanix_leanix_webhooks_updatecustomeventtag`, `leanix_leanix_webhooks_updatesubscription`, `leanix_leanix_webhooks_updatesubscriptioncursor` |
+| Technology discovery | Read and manage tech stacks, libraries and microservice manifests. | `leanix_leanix_technology_discovery_createtechstack`, `leanix_leanix_technology_discovery_deletetechstackbyqueryparam`, `leanix_leanix_technology_discovery_leanix_v1_factsheets_sboms_ingest`, `leanix_leanix_technology_discovery_leanix_v1_microservice_discovery_yaml_manifest_register`, `leanix_leanix_technology_discovery_previewmatches`, `leanix_leanix_technology_discovery_updatetechstackbyqueryparam` |
+| Managed scripts | Manage managed code execution: its configurations, secrets and execution logs. | `leanix_leanix_managed_code_execution_createexecutionconfiguration`, `leanix_leanix_managed_code_execution_createsecret`, `leanix_leanix_managed_code_execution_deleteexecutionconfiguration`, `leanix_leanix_managed_code_execution_deletesecret`, `leanix_leanix_managed_code_execution_updateexecutionconfiguration`, `leanix_leanix_managed_code_execution_updateexecutionconfigurationcapability`, `leanix_leanix_managed_code_execution_updatesecret` |
+| Automations | Manage automation templates, scripts and instances. | `leanix_leanix_automations_scriptscontroller_createmcescript`, `leanix_leanix_automations_scriptscontroller_updatemcescript`, `leanix_leanix_automations_snapshotscontroller_managedrestorationrequests`, `leanix_leanix_automations_snapshotscontroller_managesnapshotrequests`, `leanix_leanix_automations_templatescontroller_createtemplate`, `leanix_leanix_automations_templatescontroller_deletetemplate`, `leanix_leanix_automations_templatescontroller_patchtemplate`, `leanix_leanix_automations_templatescontroller_updatetemplate` |
+| Synchronisation log | Read and write the items and triggers of synchronisation runs. | `leanix_leanix_synclog_addsyncitembatch`, `leanix_leanix_synclog_createsynchronization`, `leanix_leanix_synclog_deletesyncitems`, `leanix_leanix_synclog_requestabortion`, `leanix_leanix_synclog_updatesynchronization` |
+| To-dos | Create, assign, accept and reject to-dos, including ones that import applications. | `leanix_leanix_todo_accepttodo`, `leanix_leanix_todo_assigntome`, `leanix_leanix_todo_createtodo`, `leanix_leanix_todo_deletetodos`, `leanix_leanix_todo_managedrestorationrequests`, `leanix_leanix_todo_managedsnapshotrequests`, `leanix_leanix_todo_query`, `leanix_leanix_todo_rejecttodo`, `leanix_leanix_todo_replyandclosetodo`, `leanix_leanix_todo_upserttodos` |
+| Transformations | Define and run transformations and their custom impacts. | `leanix_leanix_transformations_createtransformation`, `leanix_leanix_transformations_deletetransformation`, `leanix_leanix_transformations_deletetransformationcustomimpacts`, `leanix_leanix_transformations_posttransformationcustomimpacts`, `leanix_leanix_transformations_posttransformationexecution`, `leanix_leanix_transformations_posttransformationsexecution`, `leanix_leanix_transformations_puttransformation`, `leanix_leanix_transformations_puttransformationcustomimpacts` |
+| AI inventory builder | Manage and read the pipelines that build an application inventory with AI suggestions. | `leanix_leanix_ai_inventory_builder_admindeletepipeline`, `leanix_leanix_ai_inventory_builder_deletefailedpipelines`, `leanix_leanix_ai_inventory_builder_deletepipeline`, `leanix_leanix_ai_inventory_builder_pipelines`, `leanix_leanix_ai_inventory_builder_sendpipelineaction` |
+| Cost management connector | Configure the Apptio connector and read its runs, results and warnings. | `leanix_leanix_apptio_connector_create`, `leanix_leanix_apptio_connector_deleteconfiguration`, `leanix_leanix_apptio_connector_upsertconfiguration` |
+| Data quality | Read data quality recommendations and the data model, and send feedback on them. | `leanix_leanix_inventory_data_quality_getrecommendationsagenttobc`, `leanix_leanix_inventory_data_quality_getrecommendationsapptobc`, `leanix_leanix_inventory_data_quality_refreshembeddings`, `leanix_leanix_inventory_data_quality_submitdqicardfeedback`, `leanix_leanix_inventory_data_quality_submitfeedback`, `leanix_leanix_inventory_data_quality_submitfeedback_1` |
+| Obsolescence impacts | Compute and read the impact of obsolete components on fact sheets. | `leanix_leanix_impacts_compute`, `leanix_leanix_impacts_getprojection`, `leanix_leanix_impacts_getsinglefactsheetprojection`, `leanix_leanix_impacts_update` |
+
+## Settings
+
+| Setting | Required | What it does |
+|---|---|---|
+| `LEANIX_WORKSPACE` | yes | Base URL of your LeanIX workspace. |
+| `LEANIX_AUTH_METHOD` | no | How to sign in: technical, browser, token or api_token. |
+| `LEANIX_API_TOKEN` | no | API token for signing in; use it, or a technical user, or a browser login. LEANIX_TOKEN is read as an alternative. |
+| `LEANIX_TECHNICAL_USER` | no | Client id of a technical user, for the technical sign-in method. |
+| `LEANIX_TECHNICAL_USER_PASSWORD` | no | Client secret of that technical user. |
+| `LEANIX_BROWSER_LOGIN` | no | Set to true to sign in through your browser instead of a token. |
+
+Transport, port, TLS profile and telemetry settings that every connector shares come from the SDK (`SCION_*` and `MCP_*`; see the scion-sdk documentation). Secrets are never written to logs.
+
+## Development
 
 ```bash
-export LEANIX_AGENT_MCP_IMAGE='registry.example.invalid/leanix-agent@sha256:<digest>'
-export LEANIX_AGENT_AGENT_IMAGE='registry.example.invalid/leanix-agent@sha256:<digest>'
-export PROVIDER='<configured-provider>'
-export MODEL_ID='<configured-model>'
-docker compose -f docker/agent.compose.yml up -d
+scripts/bootstrap.sh
+uv run pytest
 ```
 
-Agent, graph-sync, and deployment behavior is documented in
-[Deployment](docs/deployment.md) and [Usage](docs/usage.md).
+Architecture and the full environment-variable reference are in [`docs/`](docs/).
 
----
+## License
 
-## Security & Governance
-
-Built directly upon the enterprise-ready [`scion-sdk`](https://github.com/Knuckles-Team/scion-sdk) core, standard security parameters are fully supported:
-
-### Access Control & Policy Enforcement
-- **Eunomia Policies:** Fine-grained, policy-driven tool authorization. Supports `none`, local `embedded` (`mcp_policies.json`), or centralized `remote` modes.
-- **OIDC Token Delegation:** Compliant with RFC 8693 token exchange for flowing authenticating user credentials from Web UI / ACP → Agent → MCP.
-- **Scoped Credentials:** Execution context runs restricted to the specific caller identity.
-
-### Runtime Security Grid
-| Feature | Feature | Enablement |
-|---------|---------------|------------|
-| **Tool Guard** | Sensitivity inspection with human-in-the-loop validation | Enabled by default |
-| **Prompt Injection Defense** | Input scanning, repetition monitoring, and recursive loop blocks | Enabled by default |
-| **Context Safety Guard** | Stuck-loop detectors and contextual overflow preemptive alerts | Enabled by default |
-
----
-
-## Environment Variables
-
-<!-- ENV-VARS-TABLE:START -->
-
-#### Package environment variables
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `HOST` | `127.0.0.1` |  |
-| `PORT` | `8000` |  |
-| `TRANSPORT` | `stdio` | options: stdio, streamable-http, sse |
-| `MCP_TOOL_MODE` | `intent` | options: intent, condensed, verbose, both |
-| `PROVIDER` | `<configured-provider>` |  |
-| `MODEL_ID` | `<configured-model>` |  |
-| `ENABLE_OTEL` | `False` |  |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | `https://otel.example.invalid` |  |
-| `OTEL_EXPORTER_OTLP_PUBLIC_KEY_REF` | `secret://observability/otel-public-key` |  |
-| `OTEL_EXPORTER_OTLP_SECRET_KEY_REF` | `secret://observability/otel-secret-key` |  |
-| `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` |  |
-| `EUNOMIA_TYPE` | `none` | options: none, embedded, remote |
-| `EUNOMIA_POLICY_FILE` | `mcp_policies.json` |  |
-| `EUNOMIA_REMOTE_URL` | `http://eunomia-server:8000` |  |
-| `LEANIX_WORKSPACE` | `https://app.leanix.net` | Base URL or specific workspace URL |
-| `LEANIX_AUTH_METHOD` | `technical` | Options: technical, browser, token, api_token |
-| `LEANIX_TECHNICAL_USER` | — | Technical user client ID; inject at runtime |
-| `LEANIX_TECHNICAL_USER_PASSWORD` | secret-injected | Technical user secret; inject at runtime |
-| `LEANIX_API_TOKEN` | secret-injected | Alternative static API token; inject at runtime |
-| `LEANIX_TOKEN` | secret-injected | Generic fallback token; inject at runtime |
-| `LEANIX_BROWSER_LOGIN` | `False` | Force browser interactive OAuth SSO fallback |
-| `LEANIX_OAUTH_CLIENT_ID` | `leanix-mcp` | OAuth Application Client ID |
-| `LEANIX_OAUTH_SCOPE` | `openid offline_access` | Standard OAuth Scopes |
-| `LEANIX_OAUTH_REDIRECT_PORT` | `56122` | Local port to receive auth code callback |
-| `AUDIENCE` | `https://app.leanix.net` | Audience URI for delegation |
-| `DELEGATED_SCOPES` | `api` | Requested scopes for token exchange |
-| `TLS_PROFILE` | `leanix` | Named profile selected from the runtime catalog |
-| `TLS_PROFILES_REF` | `secret://transport/tls-profiles` | Runtime profile catalog |
-| `TLS_PROFILE_REF` | `secret://transport/leanix` | Direct profile reference; use instead of TLS_PROFILE |
-| `DEFAULT_AGENT_NAME` | `LeanIX Agent` | Customized name for downstream LLMs |
-| `AGENT_DESCRIPTION` | `Enterprise Architecture Agent` | Customized agent description |
-| `AGENT_SYSTEM_PROMPT` | `Act as an EA expert...` | Customized agent prompt template |
-| `TESTING_FALLBACK` | `False` | Fallback testing switch for browser authentication |
-| `LEANIX_AI_INVENTORY_BUILDERTOOL` | `True` |  |
-| `LEANIX_APPTIO_CONNECTORTOOL` | `True` |  |
-| `LEANIX_AUTOMATIONSTOOL` | `True` |  |
-| `LEANIX_REFERENCE_DATA_CATALOGTOOL` | `True` |  |
-| `LEANIX_DISCOVERY_AI_AGENTSTOOL` | `True` |  |
-| `LEANIX_DISCOVERY_LINKING_V1TOOL` | `True` |  |
-| `LEANIX_DISCOVERY_LINKING_V2TOOL` | `True` |  |
-| `LEANIX_DISCOVERY_SAP_EXTENSIONTOOL` | `True` |  |
-| `LEANIX_DISCOVERY_SAASTOOL` | `True` |  |
-| `LEANIX_DOCUMENTSTOOL` | `True` |  |
-| `LEANIX_IMPACTSTOOL` | `True` |  |
-| `LEANIX_INTEGRATION_APITOOL` | `True` |  |
-| `LEANIX_INTEGRATION_COLLIBRATOOL` | `True` |  |
-| `LEANIX_INTEGRATION_SERVICENOWTOOL` | `True` |  |
-| `LEANIX_INTEGRATION_SIGNAVIOTOOL` | `True` |  |
-| `LEANIX_INVENTORY_DATA_QUALITYTOOL` | `True` |  |
-| `LEANIX_KG_INGESTTOOL` | `True` |  |
-| `LEANIX_MTMTOOL` | `True` |  |
-| `LEANIX_MANAGED_CODE_EXECUTIONTOOL` | `True` |  |
-| `LEANIX_METRICSTOOL` | `True` |  |
-| `LEANIX_NAVIGATIONTOOL` | `True` |  |
-| `LEANIX_PATHFINDERTOOL` | `True` |  |
-| `LEANIX_POLLTOOL` | `True` |  |
-| `LEANIX_REFERENCE_DATATOOL` | `True` |  |
-| `LEANIX_DISCOVERY_SAPTOOL` | `True` |  |
-| `LEANIX_TECHNOLOGY_DISCOVERYTOOL` | `True` |  |
-| `LEANIX_STORAGETOOL` | `True` |  |
-| `LEANIX_SURVEYTOOL` | `True` |  |
-| `LEANIX_SYNCLOGTOOL` | `True` |  |
-| `LEANIX_TODOTOOL` | `True` |  |
-| `LEANIX_TRANSFORMATIONSTOOL` | `True` |  |
-| `LEANIX_WEBHOOKSTOOL` | `True` |  |
-| `GRAPHQLTOOL` | `True` |  |
-| `INSTANCE_GRAPHTOOL` | `True` |  |
-| `UNIVERSAL_APITOOL` | `True` |  |
-
-#### Inherited scion-sdk variables (apply to every connector)
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `MCP_ENABLED_TOOLS` | — | Comma-separated tool allow-list |
-| `MCP_DISABLED_TOOLS` | — | Comma-separated tool deny-list |
-| `MCP_ENABLED_TAGS` | — | Comma-separated tag allow-list |
-| `MCP_DISABLED_TAGS` | — | Comma-separated tag deny-list |
-| `MCP_CLIENT_AUTH` | — | Outbound MCP child auth: `oidc-client-credentials` \| `basic` \| `none` |
-| `OIDC_CLIENT_ID` | — | OIDC client id (service-account auth) |
-| `OIDC_CLIENT_SECRET_REF` | `secret://identity/oidc-client-secret` | Runtime secret reference for the OIDC service account |
-| `MCP_BASIC_AUTH_USERNAME` | — | HTTP Basic username (`MCP_CLIENT_AUTH=basic`) |
-| `MCP_BASIC_AUTH_PASSWORD_REF` | `secret://identity/mcp-basic-password` | Runtime secret reference for HTTP Basic auth (`MCP_CLIENT_AUTH=basic`) |
-| `DEBUG` | `False` | Verbose logging |
-| `PYTHONUNBUFFERED` | `1` | Unbuffered stdout (recommended in containers) |
-| `MCP_URL` | `http://localhost:8000/mcp` | URL of the MCP server the agent connects to |
-| `ENABLE_WEB_UI` | `True` | Serve the AG-UI web interface |
-
-_68 package + 13 inherited variable(s). Auto-generated from `.env.example` + the shared scion-sdk set — do not edit._
-<!-- ENV-VARS-TABLE:END -->
-
-
-Every variable the server reads. Copy [`.env.example`](.env.example) to `.env` and populate
-only what the operator use; blank connector credentials leave the corresponding surface inactive.
-
-### Connection & credentials
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `LEANIX_WORKSPACE` | Base URL or specific workspace URL | `https://app.leanix.net` |
-| `LEANIX_AUTH_METHOD` | Auth method: `technical`, `browser`, `token`, `api_token` | `technical` |
-| `LEANIX_TECHNICAL_USER` | Technical user client id | — |
-| `LEANIX_TECHNICAL_USER_PASSWORD` | Technical user password / secret | — |
-| `LEANIX_API_TOKEN` | Static API token | — |
-| `LEANIX_TOKEN` | Generic fallback token | — |
-| `LEANIX_BROWSER_LOGIN` | Force browser interactive OAuth SSO fallback | `False` |
-| `TLS_PROFILE` | Named runtime TLS profile selected through `AgentConfig` | — |
-| `TLS_PROFILE_REF` | Direct secret reference containing a runtime TLS profile | — |
-| `TLS_PROFILES_REF` | Secret reference containing the named profile catalog | — |
-
-Certificate and hostname verification are mandatory. Runtime TLS profiles can add
-private trust anchors, mTLS client material, proxy policy, and standard-environment
-integration without storing certificate material or machine paths in this package.
-
-### SSO / OAuth (SSO path)
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `LEANIX_OAUTH_CLIENT_ID` | OAuth application client id | `leanix-mcp` |
-| `LEANIX_OAUTH_SCOPE` | Standard OAuth scopes | `openid offline_access` |
-| `LEANIX_OAUTH_REDIRECT_PORT` | Local port to receive the auth-code callback | `56122` |
-
-### OIDC token delegation (RFC 8693)
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `AUDIENCE` | Audience URI for delegation | `https://app.leanix.net` |
-| `DELEGATED_SCOPES` | Requested scopes for token exchange | `api` |
-
-### MCP server / transport
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `TRANSPORT` | `stdio`, `streamable-http`, or `sse` | `stdio` |
-| `HOST` | Bind host (HTTP transports) | `127.0.0.1` |
-| `PORT` | Bind port (HTTP transports) | `8000` |
-| `MCP_TOOL_MODE` | Tool surface: `intent`, `condensed`, `verbose`, or `both` | `intent` |
-| `DEBUG` | Verbose logging | `False` |
-| `PYTHONUNBUFFERED` | Unbuffered stdout (recommended in containers) | `1` |
-
-### Agent identity (full `[agent]` runtime only)
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `DEFAULT_AGENT_NAME` | Custom name for downstream LLMs | `LeanIX Agent` |
-| `DEFAULT_AGENT_DESCRIPTION` | Custom agent description | `Enterprise Architecture Agent` |
-| `DEFAULT_AGENT_SYSTEM_PROMPT` | Custom agent prompt template | — |
-
-### Telemetry & governance
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ENABLE_OTEL` | Enable OpenTelemetry export | `False` |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP collector endpoint | — |
-| `OTEL_EXPORTER_OTLP_PUBLIC_KEY` / `OTEL_EXPORTER_OTLP_SECRET_KEY` | OTLP auth keys | — |
-| `OTEL_EXPORTER_OTLP_PROTOCOL` | OTLP protocol (e.g. `http/protobuf`) | — |
-| `EUNOMIA_TYPE` | Authorization mode: `none`, `embedded`, `remote` | `none` |
-| `EUNOMIA_POLICY_FILE` | Embedded policy file | `mcp_policies.json` |
-| `EUNOMIA_REMOTE_URL` | Remote Eunomia server URL | — |
-
-### Tool toggles
-Each action-routed tool can be disabled individually via its toggle env var (set to `false`).
-The full list is in the [Available MCP Tools](#available-mcp-tools) table above
-(e.g. `LEANIX_DOCUMENTSTOOL`, `LEANIX_NAVIGATIONTOOL`, `GRAPHQLTOOL`).
-
----
-
-## Installation
-
-Pick the extra that matches what the operator want to run:
-
-| Extra | Installs | Use when |
-|-------|----------|----------|
-| `leanix-agent[mcp]` | MCP server stack (`scion-sdk`, including the shared `medulla` core) | The operator run the **MCP server** without model orchestration |
-| `leanix-agent[agent]` | Model orchestration and observability (`scion-sdk`) | The operator run the **integrated agent** |
-| `leanix-agent[gql]` | GraphQL client dependency (`gql`) | The operator use the native GraphQL tool |
-| `leanix-agent[all]` | MCP, model orchestration, observability, OWL, and GraphQL | Development / both surfaces |
-
-```bash
-# MCP server without model orchestration
-uv pip install "leanix-agent[mcp]"
-
-# Full agent runtime (Pydantic AI + medulla engine)
-uv pip install "leanix-agent[agent]"
-
-# Everything (development)
-uv pip install "leanix-agent[all]"      # or: python -m pip install "leanix-agent[all]"
-```
-
-### Container image targets
-
-One multi-stage `docker/Dockerfile` builds two runtime surfaces, selected by `--target`:
-
-| Build target | Contents | Entrypoint |
-|--------------|----------|------------|
-| `mcp` | MCP runtime plus the shared Scion SDK and `medulla` core | `leanix-mcp` |
-| `agent` (default) | MCP runtime plus model orchestration and observability | `leanix-agent` |
-
-```bash
-docker build --target mcp   -t leanix-agent:mcp-local   docker/
-docker build --target agent -t leanix-agent:agent-local docker/
-```
-
-Promote and deploy only an operator-reviewed immutable image digest.
-
-### Knowledge-graph database (`medulla`)
-
-Every install carries the **`medulla`** core through Scion SDK. Select
-an embedded or remote engine through `AgentConfig`; an MCP-only deployment can connect to
-a shared Arbora service without autostarting another local engine. Deployment recipes
-(single-node + Raft HA), connection config, and the full database architecture are documented in the
-[medulla deployment guide](https://knuckles-team.github.io/medulla/deployment/).
-
----
-
-## Documentation
-
-The complete documentation is published as the
-[official documentation site](https://knuckles-team.github.io/leanix-agent/) and is
-the recommended reference for installation, deployment, and day-to-day operation.
-
-| Page | Contents |
-|---|---|
-| [Installation](https://knuckles-team.github.io/leanix-agent/installation/) | pip, source, extras, prebuilt Docker image |
-| [Deployment](https://knuckles-team.github.io/leanix-agent/deployment/) | run the MCP and agent servers, Compose, Caddy + Technitium, env config |
-| [Usage](https://knuckles-team.github.io/leanix-agent/usage/) | the MCP tools, the `LeanixApi` and `GraphQL` clients, the CLI |
-| [Overview](https://knuckles-team.github.io/leanix-agent/overview/) | the standardized agent-package pattern and concept registry |
-| [Introspection & Filtering](https://knuckles-team.github.io/leanix-agent/introspection_and_filtering/) | authentication modes and dynamic toolset filtering |
-| [Concepts](https://knuckles-team.github.io/leanix-agent/concepts/) | concept registry (`CONCEPT:LIX-*`) |
-
----
-
-## Repository Owners
-
-<img width="100%" height="180em" src="https://github-readme-stats.vercel.app/api?username=example&show_icons=true&hide_border=true&&count_private=true&include_all_commits=true" />
-
-![GitHub followers](https://img.shields.io/github/followers/example)
-![GitHub User's stars](https://img.shields.io/github/stars/example)
-
----
-
-## Contribute
-
-Contributions are welcome! Please ensure code quality by running local checks before submitting pull requests:
-- Format code using `ruff format .`
-- Lint code using `ruff check .`
-- Validate type-safety with `mypy .`
-- Ran test suites using `pytest`
-
-<!-- GOVERNED-CAPABILITY:START -->
-## Governed capability contract
-
-This package ships a compact canonical skill surface with specialist procedures
-kept as referenced workflows. The current MCP tools, skill metadata,
-`connector_manifest.yml`, ontology, mappings, shapes, fixtures, migrations,
-tool-schema fingerprints, and certification metadata form one versioned
-capability contract. Validate them together; do not rely on stale tool names or
-historical per-task skill wrappers.
-
-Runtime endpoints, credentials, certificate trust, tenant identity, retention,
-and observability policy are deployment inputs and are never packaged values.
-See [Configuration, trust, and privacy](docs/configuration.md) before enabling a
-network transport, connector ingestion, Arbora delegation, or trace export.
-<!-- GOVERNED-CAPABILITY:END -->
+MIT. See [LICENSE](LICENSE).
