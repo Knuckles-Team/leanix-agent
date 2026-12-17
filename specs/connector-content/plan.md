@@ -55,6 +55,11 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 
 1. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R001`: the `leanix-mcp` console script (`scion_sdk.cli:serve`) loads the `scion_sdk.connector` entry point `leanix_agent:connector` (`leanix_agent/__init__.py:94`), which the SDK `build_server` turns into the served MCP server and its resources and prompts.
 2. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R002`: arbora calls `fleet.call` for the existing read tool `leanix_source_factsheets` (`leanix_agent/mcp_server.py:154`) -> the connector source in `leanix_agent/connector_sources.py` -> the packaged `leanix_agent/ontology/access_contracts.ttl` (planned, not yet present).
+3. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-enterprise-architect.json` served by the SDK from the package.
+4. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-integration-engineer.json` served by the SDK from the package.
+5. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-knowledge-graph-curator.json` served by the SDK from the package.
+6. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-operator.json` served by the SDK from the package.
+7. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-workspace-administrator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
