@@ -11,7 +11,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T005 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R005 Enterprise Architect agent.
 - [ ] T006 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R006 Integration Engineer agent: keep external systems and the inventory in step and linked.
 - [ ] T007 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R007 Knowledge Graph Curator agent: keep the knowledge graph a faithful mirror of the architecture inventory.
-- [ ] T008 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008 LeanIX operator agent.
-- [ ] T009 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009 Workspace Administrator agent: keep tenant access least-privilege and tokens controlled.
 - [ ] T010 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R010 The connector declares what it provides to the core.
 - [ ] T011 [US1] CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R013 Every hand-written tool states its effect: read, write or destructive.

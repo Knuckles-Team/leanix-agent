@@ -58,8 +58,6 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 3. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-enterprise-architect.json` served by the SDK from the package.
 4. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-integration-engineer.json` served by the SDK from the package.
 5. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-knowledge-graph-curator.json` served by the SDK from the package.
-6. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-operator.json` served by the SDK from the package.
-7. `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `leanix_agent/prompts/leanix-agent-workspace-administrator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

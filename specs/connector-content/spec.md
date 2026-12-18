@@ -68,8 +68,6 @@ The `leanix-mcp` server serves its packaged skills, prompts and ontology to any 
 - **FR-003**: Enterprise Architect agent. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R005`.
 - **FR-004**: Integration Engineer agent: keep external systems and the inventory in step and linked. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R006`.
 - **FR-005**: Knowledge Graph Curator agent: keep the knowledge graph a faithful mirror of the architecture inventory. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R007`.
-- **FR-006**: LeanIX operator agent. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008`.
-- **FR-007**: Workspace Administrator agent: keep tenant access least-privilege and tokens controlled. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009`.
 
 ## Success Criteria
 
@@ -78,8 +76,6 @@ The `leanix-mcp` server serves its packaged skills, prompts and ontology to any 
 - **SC-003**: The prompt `leanix-agent-enterprise-architect` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R005`.
 - **SC-004**: The prompt `leanix-agent-integration-engineer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R006`.
 - **SC-005**: The prompt `leanix-agent-knowledge-graph-curator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R007`.
-- **SC-006**: The prompt `leanix-agent-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008`.
-- **SC-007**: The prompt `leanix-agent-workspace-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009`.
 
 ## Assumptions
 
@@ -95,5 +91,3 @@ The `leanix-mcp` server serves its packaged skills, prompts and ontology to any 
 | FR-003 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
-| FR-006 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
-| FR-007 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |

@@ -9,8 +9,6 @@ Governing spec: [spec.md](spec.md).
 | T-003 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `leanix-agent-enterprise-architect` has exactly one row and the row names only tools the prompt holds. |
 | T-004 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `leanix-agent-integration-engineer` has exactly one row and the row names only tools the prompt holds. |
 | T-005 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `leanix-agent-knowledge-graph-curator` has exactly one row and the row names only tools the prompt holds. |
-| T-006 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `leanix-agent-operator` has exactly one row and the row names only tools the prompt holds. |
-| T-007 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `leanix-agent-workspace-administrator` has exactly one row and the row names only tools the prompt holds. |
 | T-008 | `CONN-LEANIX-AGENT-CONNECTOR-CONTENT-R010` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Rows awaiting bound tests
