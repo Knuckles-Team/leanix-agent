@@ -40,10 +40,15 @@ def test_local_documentation_links_resolve() -> None:
             assert (page.parent / target).resolve().exists(), f"{page}: {target}"
 
 
-def test_readme_documents_current_tool_and_runtime_defaults() -> None:
+def test_docs_document_current_tool_surface() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "`intent` default" in readme
-    assert "#### One typed tool per API operation" in readme
-    assert "docs/mcp.md" not in readme
-    assert "docs/agent.md" not in readme
-    assert "agent-os-genesis" not in readme
+    usage = (ROOT / "docs" / "usage.md").read_text(encoding="utf-8")
+    assert re.search(r"\d+ tools; \d+ only read", readme)
+    assert "one typed tool per API operation" in usage
+    assert "leanix_leanix_<service>_<operation>" in usage
+    assert "No environment mode selects the tool surface" in usage
+    for page in (readme, usage):
+        assert "MCP_TOOL_MODE" not in page
+        assert "docs/mcp.md" not in page
+        assert "docs/agent.md" not in page
+        assert "agent-os-genesis" not in page

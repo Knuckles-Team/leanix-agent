@@ -7,10 +7,13 @@ The standardized agent-package pattern and the concept registry are in
 
 ## As an MCP server
 
-Once [deployed](deployment.md), the server registers action-routed tools across 30+
-LeanIX service domains. Each domain is toggled by its own `LEANIX_*TOOL` environment
-flag, and the [dynamic toolset filter](introspection_and_filtering.md) keeps the
-active surface lean.
+Once [deployed](deployment.md), the server registers one typed tool per API operation
+across 30+ LeanIX service domains, named
+`leanix_leanix_<service>_<operation>` after the service client method it calls.
+No environment mode selects the tool surface: the full catalog is registered
+and revealed on demand through Arbora, and the
+[dynamic toolset filter](introspection_and_filtering.md) keeps the active surface
+lean. Each domain is toggled by its own `LEANIX_*TOOL` environment flag.
 
 | Group | Domains |
 |---|---|
