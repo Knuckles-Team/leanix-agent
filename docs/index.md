@@ -1,17 +1,23 @@
-# leanix-agent
+# LeanIX
 
-LeanIX Enterprise Architecture Management **MCP Server + A2A Agent** for the
-scion-sdk ecosystem — typed REST and GraphQL access to FactSheets, metrics,
-discovery, and integrations, with confidence-gated graph routing.
+Connects to LeanIX so you can read factsheets, run GraphQL queries, link discovered items, and create automation templates.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `leanix-agent`, maintained alongside
-    every release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/leanix-agent)](https://pypi.org/project/leanix-agent/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/leanix-agent)](https://github.com/Knuckles-Team/leanix-agent/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/leanix-agent)
+- Which factsheets have no owner assigned yet?
+- What applications depend on this business unit?
+- Which automation templates exist for snapshots?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="LeanIX tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install leanix-agent
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `leanix_graphql_upload`, `leanix_ingest_factsheets`, `leanix_leanix_discovery_linking_v1_bulk_link`, `leanix_leanix_discovery_linking_v1_link`.
 
 ## Overview
 
